@@ -1,0 +1,48 @@
+{
+  "timestamp": "20260427T030521Z",
+  "results": [
+    {
+      "group": "mcp-app",
+      "command": [
+        "pytest",
+        "mcp-servers/weather/tests/test_weather_app.py",
+        "mcp-servers/news/tests/test_news_app.py",
+        "mcp-servers/nasa/tests/test_nasa_app.py"
+      ],
+      "exit_code": 0,
+      "log_file": "test-logs/mcp-app-20260427T030400Z.log"
+    },
+    {
+      "group": "backend-unit",
+      "command": [
+        "pytest",
+        "backend/tests/test_tool_wrappers.py",
+        "backend/tests/test_backend_e2e.py"
+      ],
+      "exit_code": 0,
+      "log_file": "test-logs/backend-unit-20260427T030403Z.log"
+    },
+    {
+      "group": "smoke",
+      "command": [
+        "pytest",
+        "-m",
+        "smoke",
+        "backend/tests/test_live_smoke.py"
+      ],
+      "exit_code": 1,
+      "log_file": "test-logs/smoke-20260427T030410Z.log"
+    },
+    {
+      "group": "integration",
+      "command": [
+        "pytest",
+        "-m",
+        "integration",
+        "backend/tests/test_groq_routing_integration.py"
+      ],
+      "exit_code": 1,
+      "log_file": "test-logs/integration-20260427T030416Z.log"
+    }
+  ]
+}

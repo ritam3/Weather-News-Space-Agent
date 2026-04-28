@@ -1,0 +1,12 @@
+Test run timestamp: 20260427T030521Z
+Total groups: 4
+Failed groups: 2
+
+Failed groups:
+- Group: smoke
+  Exit code: 1
+  Log file: test-logs/smoke-20260427T030410Z.log
+
+- Group: integration
+  Exit code: 1
+  Log file: test-logs/integration-20260427T030416Z.log

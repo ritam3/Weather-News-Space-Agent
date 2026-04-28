@@ -1,0 +1,15 @@
+Group: backend-unit
+Timestamp: 20260427T030403Z
+Command: pytest backend/tests/test_tool_wrappers.py backend/tests/test_backend_e2e.py
+
+============================= test session starts ==============================
+platform darwin -- Python 3.11.15, pytest-9.0.3, pluggy-1.6.0
+rootdir: /Users/ritamupadhyay/Documents/Inmedia/agentic_web_app
+configfile: pytest.ini
+plugins: anyio-4.13.0
+collected 10 items
+
+backend/tests/test_tool_wrappers.py .........                            [ 90%]
+backend/tests/test_backend_e2e.py .                                      [100%]
+
+============================== 10 passed in 2.54s ==============================

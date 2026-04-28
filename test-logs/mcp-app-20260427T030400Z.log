@@ -1,0 +1,16 @@
+Group: mcp-app
+Timestamp: 20260427T030400Z
+Command: pytest mcp-servers/weather/tests/test_weather_app.py mcp-servers/news/tests/test_news_app.py mcp-servers/nasa/tests/test_nasa_app.py
+
+============================= test session starts ==============================
+platform darwin -- Python 3.11.15, pytest-9.0.3, pluggy-1.6.0
+rootdir: /Users/ritamupadhyay/Documents/Inmedia/agentic_web_app
+configfile: pytest.ini
+plugins: anyio-4.13.0
+collected 9 items
+
+mcp-servers/weather/tests/test_weather_app.py ...                        [ 33%]
+mcp-servers/news/tests/test_news_app.py ...                              [ 66%]
+mcp-servers/nasa/tests/test_nasa_app.py ...                              [100%]
+
+============================== 9 passed in 0.33s ===============================

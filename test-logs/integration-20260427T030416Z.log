@@ -1,0 +1,67 @@
+Group: integration
+Timestamp: 20260427T030416Z
+Command: pytest -m integration backend/tests/test_groq_routing_integration.py
+
+============================= test session starts ==============================
+platform darwin -- Python 3.11.15, pytest-9.0.3, pluggy-1.6.0
+rootdir: /Users/ritamupadhyay/Documents/Inmedia/agentic_web_app
+configfile: pytest.ini
+plugins: anyio-4.13.0
+collected 6 items
+
+backend/tests/test_groq_routing_integration.py ....F.                    [100%]
+
+=================================== FAILURES ===================================
+_ test_groq_manager_routes_to_expected_specialists[Any news about NASA's latest space missions?-expected_agents4] _
+
+user_query = "Any news about NASA's latest space missions?"
+expected_agents = {'nasa', 'news'}
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize(("user_query", "expected_agents"), TEST_CASES)
+    def test_groq_manager_routes_to_expected_specialists(
+        user_query: str,
+        expected_agents: set[str],
+    ) -> None:
+        """Verify Groq routing selects only the intended specialist agents.
+    
+        Args:
+            user_query: Real user-style query routed through the manager LLM.
+            expected_agents: Exact set of specialist agent keys expected for the
+                query.
+        """
+    
+        routed_agents = _route_with_one_retry(user_query)
+    
+        assert routed_agents, "Routing result should not be empty."
+>       assert set(routed_agents) == expected_agents
+E       AssertionError: assert {'news'} == {'nasa', 'news'}
+E         
+E         Extra items in the right set:
+E         'nasa'
+E         Use -v to get more diff
+
+backend/tests/test_groq_routing_integration.py:95: AssertionError
+=============================== warnings summary ===============================
+backend/tests/test_groq_routing_integration.py::test_groq_manager_routes_to_expected_specialists[What's the weather in Paris?-expected_agents0]
+backend/tests/test_groq_routing_integration.py::test_groq_manager_routes_to_expected_specialists[What are today's top headlines?-expected_agents1]
+backend/tests/test_groq_routing_integration.py::test_groq_manager_routes_to_expected_specialists[Any asteroids approaching Earth this week?-expected_agents2]
+backend/tests/test_groq_routing_integration.py::test_groq_manager_routes_to_expected_specialists[Will skies be clear for stargazing in Austin tonight?-expected_agents3]
+backend/tests/test_groq_routing_integration.py::test_groq_manager_routes_to_expected_specialists[Any news about NASA's latest space missions?-expected_agents4]
+backend/tests/test_groq_routing_integration.py::test_groq_manager_routes_to_expected_specialists[Stargazing conditions in Phoenix tonight with space news and today's astronomy picture?-expected_agents5]
+  /opt/anaconda3/envs/inmedia/lib/python3.11/site-packages/crewai/agent/core.py:340: DeprecationWarning: deprecated
+    if self.allow_code_execution:
+
+backend/tests/test_groq_routing_integration.py::test_groq_manager_routes_to_expected_specialists[What's the weather in Paris?-expected_agents0]
+backend/tests/test_groq_routing_integration.py::test_groq_manager_routes_to_expected_specialists[What are today's top headlines?-expected_agents1]
+backend/tests/test_groq_routing_integration.py::test_groq_manager_routes_to_expected_specialists[Any asteroids approaching Earth this week?-expected_agents2]
+backend/tests/test_groq_routing_integration.py::test_groq_manager_routes_to_expected_specialists[Will skies be clear for stargazing in Austin tonight?-expected_agents3]
+backend/tests/test_groq_routing_integration.py::test_groq_manager_routes_to_expected_specialists[Any news about NASA's latest space missions?-expected_agents4]
+backend/tests/test_groq_routing_integration.py::test_groq_manager_routes_to_expected_specialists[Stargazing conditions in Phoenix tonight with space news and today's astronomy picture?-expected_agents5]
+  /opt/anaconda3/envs/inmedia/lib/python3.11/site-packages/crewai/agent/core.py:351: DeprecationWarning: deprecated
+    if self.reasoning and self.planning_config is None:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED backend/tests/test_groq_routing_integration.py::test_groq_manager_routes_to_expected_specialists[Any news about NASA's latest space missions?-expected_agents4]
+============= 1 failed, 5 passed, 12 warnings in 64.56s (0:01:04) ==============

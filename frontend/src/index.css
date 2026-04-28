@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    font-family:
+      "Sohne",
+      "Avenir Next",
+      "Segoe UI",
+      sans-serif;
+  }
+
+  body {
+    @apply m-0 bg-slate-100 text-slate-900 antialiased;
+  }
+
+  * {
+    @apply box-border;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+}
